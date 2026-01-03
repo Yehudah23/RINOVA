@@ -1,0 +1,199 @@
+
+<div class="home-page">
+  <!-- Hero Section -->
+  <section class="hero-section bg-gradient text-white py-5">
+    <div class="container text-center py-5">
+      <h1 class="display-3 fw-bold mb-3 animate-fade-in">Building a Sustainable Future</h1>
+      <p class="lead mb-4 opacity-90 animate-fade-in-delay">
+        Join Rinova in creating innovative recycling solutions for a greener tomorrow
+      </p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap mb-4">
+        <button class="btn btn-light btn-lg px-4" (click)="navigate('about')">
+          <i class="bi bi-info-circle me-2"></i>Learn More
+        </button>
+        <button class="btn btn-outline-light btn-lg px-4" (click)="navigate('contact')">
+          <i class="bi bi-envelope me-2"></i>Get in Touch
+        </button>
+      </div>
+      
+      <!-- Stats -->
+      <div class="row g-4 mt-4 stats-container">
+        <div class="col-md-4">
+          <div class="stat-card bg-white bg-opacity-10 p-4 rounded-3 backdrop-blur">
+            <div class="stat-icon mb-2">🌍</div>
+            <div class="display-5 fw-bold mb-1">10,000+</div>
+            <p class="mb-0 opacity-90">Tons Recycled</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card bg-white bg-opacity-10 p-4 rounded-3 backdrop-blur">
+            <div class="stat-icon mb-2">🤝</div>
+            <div class="display-5 fw-bold mb-1">500+</div>
+            <p class="mb-0 opacity-90">Partner Companies</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card bg-white bg-opacity-10 p-4 rounded-3 backdrop-blur">
+            <div class="stat-icon mb-2">🏙️</div>
+            <div class="display-5 fw-bold mb-1">50+</div>
+            <p class="mb-0 opacity-90">Cities Served</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Post Section -->
+  <section class="py-5 bg-light" *ngIf="featuredPost">
+    <div class="container">
+      <div class="text-center mb-4">
+        <span class="badge bg-success-subtle text-success px-3 py-2 mb-2">FEATURED ARTICLE</span>
+        <h2 class="display-6 fw-bold text-success">Editor's Pick</h2>
+      </div>
+      <div class="card border-0 shadow-lg overflow-hidden">
+        <div class="row g-0">
+          <div class="col-lg-6">
+            <div class="featured-img-wrapper">
+              <img [src]="featuredPost.imageUrl" [alt]="featuredPost.title" class="w-100 h-100 object-fit-cover">
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card-body p-5 d-flex flex-column justify-content-center h-100">
+              <div class="d-flex gap-2 mb-3">
+                <span class="badge bg-success">{{ featuredPost.category }}</span>
+                <span class="text-muted small">
+                  <i class="bi bi-calendar me-1"></i>{{ featuredPost.date }}
+                </span>
+              </div>
+              <h3 class="h2 fw-bold text-success mb-3">{{ featuredPost.title }}</h3>
+              <p class="text-muted mb-4 fs-5">{{ featuredPost.excerpt }}</p>
+              <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                  <div class="author-avatar">
+                    <i class="bi bi-person-circle fs-3 text-success"></i>
+                  </div>
+                  <div>
+                    <div class="fw-semibold">{{ featuredPost.author }}</div>
+                    <small class="text-muted">{{ featuredPost.readTime }} read</small>
+                  </div>
+                </div>
+                <button class="btn btn-success">
+                  Read More <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Blog Posts -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold text-success mb-3">Latest Articles & Insights</h2>
+        <p class="text-muted lead">
+          Stay updated with the latest developments in recycling technology and sustainability practices
+        </p>
+      </div>
+
+      <!-- Blog Grid -->
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6" *ngFor="let post of blogPosts">
+          <article class="card border-0 shadow-sm h-100 blog-card">
+            <div class="card-img-wrapper position-relative overflow-hidden">
+              <img [src]="post.imageUrl" [alt]="post.title" class="card-img-top">
+              <div class="category-badge position-absolute top-0 start-0 m-3">
+                <span class="badge bg-success">{{ post.category }}</span>
+              </div>
+            </div>
+            <div class="card-body p-4">
+              <div class="d-flex align-items-center text-muted small mb-3">
+                <span><i class="bi bi-calendar me-1"></i>{{ post.date }}</span>
+                <span class="mx-2">•</span>
+                <span><i class="bi bi-clock me-1"></i>{{ post.readTime }}</span>
+              </div>
+              <h5 class="card-title fw-bold mb-3">
+                <a href="#" class="text-decoration-none text-dark stretched-link">{{ post.title }}</a>
+              </h5>
+              <p class="card-text text-muted mb-3">{{ post.excerpt }}</p>
+              <div class="d-flex align-items-center">
+                <i class="bi bi-person-circle text-success me-2 fs-5"></i>
+                <small class="text-muted">{{ post.author }}</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Load More Button -->
+      <div class="text-center mt-5" *ngIf="blogPosts.length > 0">
+        <button class="btn btn-outline-success btn-lg px-5">
+          Load More Articles <i class="bi bi-arrow-down-circle ms-2"></i>
+        </button>
+      </div>
+
+      <!-- Empty State -->
+      <div *ngIf="blogPosts.length === 0" class="text-center py-5">
+        <div class="empty-state-icon mb-4">
+          <i class="bi bi-journal-text text-success" style="font-size: 5rem;"></i>
+        </div>
+        <h3 class="h4 text-muted mb-2">No posts yet</h3>
+        <p class="text-muted">Check back soon for updates on our recycling initiatives!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="card border-0 shadow-lg bg-success text-white">
+        <div class="card-body p-5">
+          <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+              <div class="d-flex align-items-center mb-3">
+                <i class="bi bi-envelope-paper fs-1 me-3"></i>
+                <h2 class="h3 fw-bold mb-0">Subscribe to Our Newsletter</h2>
+              </div>
+              <p class="opacity-90 mb-0">Get the latest sustainability tips, recycling news, and exclusive content delivered to your inbox.</p>
+            </div>
+            <div class="col-lg-6">
+              <div class="input-group input-group-lg">
+                <input type="email" class="form-control" placeholder="Enter your email address" aria-label="Email">
+                <button class="btn btn-light text-success fw-semibold px-4" type="button">
+                  Subscribe
+                </button>
+              </div>
+              <small class="d-block mt-2 opacity-75">
+                <i class="bi bi-shield-check me-1"></i>We respect your privacy. Unsubscribe anytime.
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="py-5 bg-white">
+    <div class="container text-center">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h2 class="display-6 fw-bold text-success mb-3">Ready to Make a Difference?</h2>
+          <p class="lead text-muted mb-4">
+            Join thousands of others in supporting sustainable recycling practices and help build a cleaner planet.
+          </p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <button class="btn btn-success btn-lg px-5" (click)="navigate('donate')">
+              <i class="bi bi-heart-fill me-2"></i>Donate Now
+            </button>
+            <button class="btn btn-outline-success btn-lg px-5" (click)="navigate('about')">
+              <i class="bi bi-info-circle me-2"></i>Learn More
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

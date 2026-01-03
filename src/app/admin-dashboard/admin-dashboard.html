@@ -1,0 +1,102 @@
+
+<div class="container py-4">
+  <h1 class="text-success mb-3">Admin Dashboard</h1>
+  <p class="text-muted">Manage your blog posts and content</p>
+
+  <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title text-success">
+        {{ editingPost ? 'Edit Post' : 'Create Post' }}
+      </h5>
+      <form (ngSubmit)="savePost()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label>Title</label>
+            <input class="form-control" [(ngModel)]="formData.title" name="title" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label>Author</label>
+            <input class="form-control" [(ngModel)]="formData.author" name="author" required>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label>Category</label>
+            <select class="form-select" [(ngModel)]="formData.category" name="category" required>
+              <option *ngFor="let cat of categories">{{ cat }}</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label>Image URL</label>
+            <input class="form-control" [(ngModel)]="formData.imageUrl" name="imageUrl">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label>Excerpt</label>
+          <textarea class="form-control" [(ngModel)]="formData.excerpt" name="excerpt"></textarea>
+        </div>
+        <div class="mb-3">
+          <label>Content</label>
+          <textarea class="form-control" rows="5" [(ngModel)]="formData.content" name="content" required></textarea>
+        </div>
+        <button class="btn btn-success me-2" type="submit">
+          {{ editingPost ? 'Update Post' : 'Create Post' }}
+        </button>
+        <button *ngIf="editingPost" class="btn btn-outline-secondary" type="button" (click)="cancelEdit()">
+          Cancel
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="row text-center mb-4">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h6>Total Posts</h6>
+          <h3 class="text-success">{{ posts.length }}</h3>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h6>Categories</h6>
+          <!-- <h3 class="text-success">{{ posts | map:'category' | unique }}</h3> -->
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h6>Authors</h6>
+          <!-- <h3 class="text-success">{{ posts | map:'author' | unique }}</h3> -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title text-success">All Posts</h5>
+      <div *ngIf="posts.length === 0" class="text-center text-muted py-5">
+        No posts yet
+      </div>
+      <div *ngFor="let post of posts" class="border-bottom py-3">
+        <h6 class="text-success">{{ post.title }}</h6>
+        <p class="text-muted">{{ post.excerpt }}</p>
+        <small class="text-muted">{{ post.author }} • {{ post.date }} • {{ post.category }}</small>
+        <div class="mt-2">
+          <button class="btn btn-sm btn-outline-success me-2" (click)="editPost(post)">
+            <i class="bi bi-pencil"></i>
+          </button>
+          <button class="btn btn-sm btn-outline-danger" (click)="deletePost(post.id)">
+            <i class="bi bi-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

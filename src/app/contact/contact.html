@@ -1,0 +1,188 @@
+<div class="contact-page">
+  <!-- Hero Section -->
+  <section class="hero-section bg-gradient text-white py-5">
+    <div class="container text-center py-5">
+      <h1 class="display-4 fw-bold mb-3">Get In Touch</h1>
+      <p class="lead mx-auto" style="max-width: 700px;">
+        Have questions or want to learn more about our recycling solutions? 
+        We'd love to hear from you!
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Info Cards -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <div class="col-lg-3 col-md-6" *ngFor="let info of contactInfo">
+          <div class="card border-0 shadow-sm h-100 text-center hover-card">
+            <div class="card-body p-4">
+              <div class="icon-circle-lg bg-success-subtle mx-auto mb-3">
+                <span class="fs-1">{{ info.icon }}</span>
+              </div>
+              <h3 class="h6 fw-bold text-success mb-2">{{ info.title }}</h3>
+              <a *ngIf="info.link" [href]="info.link" class="text-decoration-none text-muted small">
+                {{ info.value }}
+              </a>
+              <p *ngIf="!info.link" class="text-muted small mb-0">{{ info.value }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Content -->
+      <div class="row g-5">
+        <!-- Contact Form -->
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm">
+            <div class="card-body p-4 p-md-5">
+              <h2 class="h3 fw-bold text-success mb-4">Send Us a Message</h2>
+              
+              <div *ngIf="submitted" class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                <strong>Success!</strong> Your message has been sent. We'll get back to you soon!
+              </div>
+
+              <form (ngSubmit)="onSubmit()" #contactFormRef="ngForm">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="name" class="form-label fw-semibold">Full Name *</label>
+                    <input 
+                      type="text" 
+                      class="form-control form-control-lg" 
+                      id="name" 
+                      [(ngModel)]="contactForm.name" 
+                      name="name"
+                      required
+                      placeholder="John Doe">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="email" class="form-label fw-semibold">Email Address *</label>
+                    <input 
+                      type="email" 
+                      class="form-control form-control-lg" 
+                      id="email" 
+                      [(ngModel)]="contactForm.email" 
+                      name="email"
+                      required
+                      placeholder="john@example.com">
+                  </div>
+                  <div class="col-12">
+                    <label for="subject" class="form-label fw-semibold">Subject</label>
+                    <input 
+                      type="text" 
+                      class="form-control form-control-lg" 
+                      id="subject" 
+                      [(ngModel)]="contactForm.subject" 
+                      name="subject"
+                      placeholder="How can we help you?">
+                  </div>
+                  <div class="col-12">
+                    <label for="message" class="form-label fw-semibold">Message *</label>
+                    <textarea 
+                      class="form-control form-control-lg" 
+                      id="message" 
+                      rows="6" 
+                      [(ngModel)]="contactForm.message" 
+                      name="message"
+                      required
+                      placeholder="Tell us about your inquiry..."></textarea>
+                  </div>
+                  <div class="col-12">
+                    <button 
+                      type="submit" 
+                      class="btn btn-success btn-lg px-5"
+                      [disabled]="!contactFormRef.form.valid">
+                      <i class="bi bi-send-fill me-2"></i>Send Message
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-lg-5">
+          <!-- Social Media -->
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold text-success mb-4">
+                <i class="bi bi-share-fill me-2"></i>Connect With Us
+              </h3>
+              <p class="text-muted mb-4">Follow us on social media for the latest updates and sustainability tips!</p>
+              <div class="d-flex flex-wrap gap-3">
+                <a 
+                  *ngFor="let social of socialMedia" 
+                  [href]="social.url" 
+                  target="_blank"
+                  class="social-icon"
+                  [title]="social.name">
+                  <i class="bi {{ social.icon }} fs-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ Quick Links -->
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold text-success mb-4">
+                <i class="bi bi-question-circle-fill me-2"></i>Quick Help
+              </h3>
+              <div class="list-group list-group-flush">
+                <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                  <i class="bi bi-chevron-right text-success me-2"></i>How does recycling work?
+                </a>
+                <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                  <i class="bi bi-chevron-right text-success me-2"></i>What materials do you accept?
+                </a>
+                <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                  <i class="bi bi-chevron-right text-success me-2"></i>Pricing and plans
+                </a>
+                <a href="#" class="list-group-item list-group-item-action border-0 px-0">
+                  <i class="bi bi-chevron-right text-success me-2"></i>Pickup schedule
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="card border-0 shadow-sm bg-success text-white">
+            <div class="card-body p-4">
+              <h3 class="h5 fw-bold mb-3">
+                <i class="bi bi-envelope-fill me-2"></i>Newsletter
+              </h3>
+              <p class="mb-3 opacity-75">Stay updated with our latest news and offers!</p>
+              <div class="input-group">
+                <input type="email" class="form-control" placeholder="Your email" aria-label="Email">
+                <button class="btn btn-light" type="button">
+                  <i class="bi bi-arrow-right-short fs-5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map Section (Optional) -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="h3 fw-bold text-success mb-2">Visit Our Office</h2>
+        <p class="text-muted">We're located in the heart of Eco City</p>
+      </div>
+      <div class="ratio ratio-21x9 rounded shadow-sm overflow-hidden">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.1422937950147!2d-73.98731968482413!3d40.75889497932681!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25855c6480299%3A0x55194ec5a1ae072e!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1234567890123!5m2!1sen!2sus" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </section>
+</div>

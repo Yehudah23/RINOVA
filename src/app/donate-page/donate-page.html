@@ -1,0 +1,93 @@
+<div class="container py-5">
+  <div class="text-center text-white bg-success p-5 rounded mb-5">
+    <h1>Support Our Mission</h1>
+    <p>Help us build a sustainable future through recycling solutions</p>
+  </div>
+
+  <div *ngIf="submitted" class="alert alert-success">
+    Thank you for your generous donation!
+  </div>
+
+  <div class="row">
+    
+    <div class="col-lg-6">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h5 class="text-success mb-3"><i class="bi bi-heart-fill"></i> Make a Donation</h5>
+          <form (ngSubmit)="submitDonation()">
+           
+            <label>Donation Amount</label>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <button type="button" *ngFor="let amount of predefinedAmounts"
+                class="btn"
+                [class.btn-success]="selectedAmount===amount"
+                [class.btn-outline-success]="selectedAmount!==amount"
+                (click)="selectedAmount=amount; customAmount=''">
+                ${{ amount }}
+              </button>
+            </div>
+            <div class="mb-3">
+              <label>Custom Amount</label>
+              <input type="number" class="form-control" [(ngModel)]="customAmount" name="customAmount"
+                (input)="selectedAmount=''" placeholder="Enter amount">
+            </div>
+
+          
+            <div class="mb-3">
+              <label>Donation Purpose</label>
+              <select class="form-select" [(ngModel)]="donationType" name="donationType">
+                <option value="">Select purpose</option>
+                <option *ngFor="let type of donationTypes">{{ type }}</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label>Full Name</label>
+              <input class="form-control" [(ngModel)]="donorInfo.name" name="name" required>
+            </div>
+            <div class="mb-3">
+              <label>Email</label>
+              <input type="email" class="form-control" [(ngModel)]="donorInfo.email" name="email" required>
+            </div>
+            <div class="mb-3">
+              <label>Message (Optional)</label>
+              <textarea class="form-control" [(ngModel)]="donorInfo.message" name="message"></textarea>
+            </div>
+
+           
+            <div class="alert alert-secondary small">
+              <i class="bi bi-credit-card"></i> Demo only — no real payment is processed
+            </div>
+
+            <button type="submit" class="btn btn-success w-100"
+              [disabled]="!finalAmount || !donorInfo.name || !donorInfo.email">
+              Donate ${{ finalAmount || '0' }} {{ donationType ? 'for ' + donationType : '' }}
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="text-success">Your Impact</h5>
+          <p>$25 Donation — Provides recycling education for 10 students</p>
+          <p>$100 Donation — Funds a community recycling bin for one month</p>
+          <p>$500 Donation — Supports recycling technology research</p>
+        </div>
+      </div>
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5 class="text-success">Why Donate?</h5>
+          <ul>
+            <li>100% goes directly to programs</li>
+            <li>Tax-deductible</li>
+            <li>Impact reports</li>
+            <li>Community recognition</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,158 @@
+<div class="about-page">
+  <!-- Hero Section -->
+  <section class="hero-section bg-gradient text-white py-5">
+    <div class="container text-center py-5">
+      <h1 class="display-4 fw-bold mb-3">About Rinova</h1>
+      <p class="lead mx-auto" style="max-width: 700px;">
+        We're on a mission to transform the way the world thinks about waste, 
+        turning recycling into a seamless and rewarding experience for everyone.
+      </p>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <div class="icon-circle bg-success text-white mb-3">
+                <i class="bi bi-bullseye fs-2"></i>
+              </div>
+              <h2 class="h3 text-success mb-3">Our Mission</h2>
+              <p class="text-muted">
+                To create a sustainable future by providing innovative recycling solutions 
+                that make it easy for individuals and businesses to reduce their environmental 
+                impact. We believe every small action counts towards a greener planet.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body p-4">
+              <div class="icon-circle bg-success text-white mb-3">
+                <i class="bi bi-eye fs-2"></i>
+              </div>
+              <h2 class="h3 text-success mb-3">Our Vision</h2>
+              <p class="text-muted">
+                To be the leading catalyst for global environmental change, where recycling 
+                becomes second nature and waste is viewed as a valuable resource. We envision 
+                a world where sustainability is not just a goal, but a way of life.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold text-success mb-3">Our Core Values</h2>
+        <p class="text-muted">The principles that guide everything we do</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="text-center">
+            <div class="icon-circle-lg bg-success-subtle mx-auto mb-3">
+              <span class="fs-1">🌍</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Sustainability</h3>
+            <p class="text-muted small">Environmental responsibility in every decision</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="text-center">
+            <div class="icon-circle-lg bg-success-subtle mx-auto mb-3">
+              <span class="fs-1">💡</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Innovation</h3>
+            <p class="text-muted small">Cutting-edge solutions for modern challenges</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="text-center">
+            <div class="icon-circle-lg bg-success-subtle mx-auto mb-3">
+              <span class="fs-1">🤝</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Collaboration</h3>
+            <p class="text-muted small">Working together for greater impact</p>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="text-center">
+            <div class="icon-circle-lg bg-success-subtle mx-auto mb-3">
+              <span class="fs-1">⚡</span>
+            </div>
+            <h3 class="h5 fw-bold mb-2">Excellence</h3>
+            <p class="text-muted small">Commitment to quality and continuous improvement</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold text-success mb-3">Meet Our Team</h2>
+        <p class="text-muted">Passionate individuals driving sustainable change</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-3 col-md-6" *ngFor="let member of teamMembers">
+          <div class="card border-0 shadow-sm h-100">
+            <div class="card-body text-center p-4">
+              <div class="team-avatar mb-3">
+                <span class="fs-1">{{ member.image }}</span>
+              </div>
+              <h3 class="h5 fw-bold mb-1">{{ member.name }}</h3>
+              <p class="text-success small mb-3">{{ member.role }}</p>
+              <p class="text-muted small">{{ member.bio }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline Section -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="display-6 fw-bold text-success mb-3">Our Journey</h2>
+        <p class="text-muted">Key milestones in our sustainability mission</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let milestone of milestones; let i = index" [class.timeline-item-right]="i % 2 !== 0">
+          <div class="timeline-marker"></div>
+          <div class="timeline-content">
+            <div class="card border-0 shadow-sm">
+              <div class="card-body p-4">
+                <span class="badge bg-success mb-2">{{ milestone.year }}</span>
+                <h3 class="h5 fw-bold mb-2">{{ milestone.title }}</h3>
+                <p class="text-muted mb-0">{{ milestone.description }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="py-5 bg-success text-white">
+    <div class="container text-center">
+      <h2 class="display-6 fw-bold mb-3">Join Us in Making a Difference</h2>
+      <p class="lead mb-4">Together, we can create a more sustainable future for generations to come.</p>
+      <div class="d-flex gap-3 justify-content-center flex-wrap">
+        <a routerLink="/contact" class="btn btn-light btn-lg">Get in Touch</a>
+        <a routerLink="/donate" class="btn btn-outline-light btn-lg">Support Our Mission</a>
+      </div>
+    </div>
+  </section>
+</div>
